@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import PinkGuide from '../../../components/PinkGuide.astro';
 import List from '../../../layouts/List.astro';
 import { CATEGORIES, SITE } from '../../../site';
 import { getPosts } from '../../../lib/posts';
@@ -42,7 +43,7 @@ const topics = [
           <li><a href={'#' + slug}>{text}</a></li>
         )}</ul>
       </nav>
-      <div class="prose"><rendered.Content /></div>
+      <PinkGuide><rendered.Content /></PinkGuide>
     </div>
   )}
 </List>

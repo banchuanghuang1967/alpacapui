@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { getImage, Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import PinkGuide from '../../components/PinkGuide.astro';
 import Card from '../../components/Card.astro';
 import { CATEGORIES, SITE, WRITERS } from '../../site';
 import { formatDate, getPosts, minutes, slugify, related } from '../../lib/posts';
@@ -80,7 +81,9 @@ const schema = [
           <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
         </nav>
       )}
-      <div class="prose"><Content /></div>
+      {post.id === 'coping-beautifully'
+        ? <PinkGuide><Content /></PinkGuide>
+        : <div class="prose"><Content /></div>}
     </div>
     <footer class="after">
       {data.tags.length > 0 && <p class="tags">{data.tags.map((tag) => <a href={`/tags/${slugify(tag)}/`}>{tag}</a>)}</p>}

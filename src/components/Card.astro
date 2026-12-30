@@ -12,11 +12,14 @@ const { post, kind = 'card', as: Title = 'h3' } = Astro.props;
 const { data } = post;
 const href = `/posts/${post.id}/`;
 const big = kind === 'lead';
+const sizes = big ? '100vw' : kind === 'pick'
+  ? '(min-width: 600px) 12vw, 25vw'
+  : '(min-width: 800px) 640px, 100vw';
 ---
 
 <article class={kind}>
   <a class="pic" href={href} tabindex="-1" aria-hidden="true">
-    <Image src={data.cover} alt="" widths={[400, 800, 1200, 1600]} sizes={big ? '100vw' : '(min-width: 800px) 640px, 100vw'} loading={big ? 'eager' : 'lazy'} fetchpriority={big ? 'high' : 'auto'} />
+    <Image src={data.cover} alt="" widths={[400, 800, 1200, 1600]} sizes={sizes} loading={big ? 'eager' : 'lazy'} fetchpriority={big ? 'high' : 'auto'} />
   </a>
   <div class="txt">
     <p class="meta">

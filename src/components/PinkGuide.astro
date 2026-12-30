@@ -1,0 +1,53 @@
+<div class="prose" data-guide><slot /></div>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('[data-guide]');
+  if (guide) {
+    const mobile = matchMedia('(width < 760px)');
+    const headings = Array.from(guide.querySelectorAll<HTMLElement>(':scope > h2'));
+
+    // Keep the original heading IDs so links into closed sections still work.
+    function reveal(hash: string) {
+      const target = document.getElementById(hash.slice(1));
+      const section = target?.closest('details');
+      if (section) section.open = true;
+      return target;
+    }
+
+    function arrange() {
+      if (mobile.matches) {
+        headings.forEach((heading, index) => {
+          const section = document.createElement('details');
+          const summary = document.createElement('summary');
+          heading.before(section);
+          section.append(summary);
+          summary.append(heading);
+          while (section.nextElementSibling && !section.nextElementSibling.matches('h2')) {
+            section.append(section.nextElementSibling);
+          }
+          section.open = index === 0;
+          const up = document.createElement('a');
+          up.className = 'back-top';
+          up.href = '#top';
+          up.textContent = 'Back to top ↑';
+          section.append(up);
+        });
+        if (location.hash) reveal(location.hash)?.scrollIntoView();
+      } else {
+        for (const heading of headings) {
+          const section = heading.closest('details');
+          if (section) section.replaceWith(heading, ...Array.from(section.children).slice(1, -1));
+        }
+      }
+    }
+    arrange();
+    mobile.addEventListener('change', arrange);
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link && mobile.matches) reveal(link.hash);
+    });
+    window.addEventListener('hashchange', () => {
+      if (mobile.matches && location.hash) reveal(location.hash)?.scrollIntoView();
+    });
+  }
+</script>

@@ -2,12 +2,46 @@
 import { NAV, SITE } from '../site';
 const path = Astro.url.pathname;
 const Brand = path === '/' ? 'h1' : 'p';
+const search = NAV.find(({href}) => href === '/search/');
 ---
 
-<header class="top">
+<header class="top" id="top">
   <Brand class="brand"><a href="/">{SITE.name}</a></Brand>
   <p class="tag">{SITE.tagline}</p>
-  <nav aria-label="Main">
-    {NAV.map(({ name, href }) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
+  <div class="mobile-tools">
+    <button type="button" aria-expanded="false" aria-controls="sections">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 5h20M2 12h20M2 19h20" />
+        <path d="M4 4l16 16M4 20L20 4" />
+      </svg>
+      Menu
+    </button>
+    {search && <a href={search.href}>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 7 7" />
+      </svg>
+      {search.name}
+    </a>}
+  </div>
+  <nav id="sections" aria-label="Main">
+    {NAV.map(({ name, href }) => <a href={href} data-search={href === search?.href || undefined} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
   </nav>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.top')!;
+  const menu = header.querySelector('button')!;
+  const setOpen = (open: boolean) => menu.setAttribute('aria-expanded', String(open));
+  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) setOpen(false);
+  });
+  window.addEventListener('pageshow', () => setOpen(false));
+  header.classList.add('interactive');
+</script>
