@@ -53,7 +53,7 @@ export const CATEGORIES: Record<string, { name: string; description: string }> =
   },
   "pink-edit": {
     "name": "Pink Edit",
-    "description": "Posts about Pink Edit."
+    "description": "Coping beautifully with alpacapui: a personal style journal and practical glamour for mature women and Pink Warriors."
   },
   "travel-and-discover": {
     "name": "Travel and Discover",
