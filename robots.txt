@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://banchuanghuang1967.github.io/alpacapui/sitemap-index.xml
