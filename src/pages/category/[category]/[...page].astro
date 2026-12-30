@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import List from '../../../layouts/List.astro';
 import { CATEGORIES, SITE } from '../../../site';
@@ -13,6 +14,35 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page, name, description, empty } = Astro.props;
+const guide = page.data.find((post) => post.id === 'coping-beautifully');
+const rendered = guide && await render(guide);
+const topics = [
+  ['My OOTD', 'real-life-real-style'],
+  ['My philosophy', 'my-philosophy'],
+  ['Practical glamour', 'practical-glamour'],
+  ['Styling tips', 'one-dress-four-effortless-looks'],
+  ['Pink Warriors', 'the-pink-warrior-edit'],
+  ['Boutique', 'from-inspiration-to-a-curated-boutique'],
+];
 ---
 
-<List title={name} description={description} posts={page.data} page={page} noindex={empty} />
+<List title={name} description={description} posts={page.data} page={page} noindex={empty}>
+  <Fragment slot="topics">
+    {rendered && (
+      <nav class="more" aria-label={name}>
+        {topics.map(([label, id]) => <a href={'#' + id}>{label}</a>)}
+      </nav>
+    )}
+  </Fragment>
+  {rendered && (
+    <div class="body">
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <ul>{rendered.headings.filter(({ depth }) => depth === 2).map(({ slug, text }) =>
+          <li><a href={'#' + slug}>{text}</a></li>
+        )}</ul>
+      </nav>
+      <div class="prose"><rendered.Content /></div>
+    </div>
+  )}
+</List>

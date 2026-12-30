@@ -20,7 +20,7 @@ export const formatDate = (date: Date) =>
   date.toLocaleDateString(SITE.lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export const minutes = (post: Post) => {
-  const text = post.body ?? '';
+  const text = (post.body ?? '').replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '');
   const chinese = (text.match(/\p{Script=Han}/gu) ?? []).length;
   const words = text.replace(/\p{Script=Han}/gu, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220 + chinese / 400));

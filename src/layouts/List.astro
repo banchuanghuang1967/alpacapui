@@ -19,6 +19,7 @@ const number = page && page.currentPage > 1 ? `, page ${page.currentPage}` : '';
   <header class="head">
     <h1>{title}</h1>
     <p>{description}</p>
+    <slot name="topics" />
   </header>
   <section class="band">
     <div class="grid">{posts.map((post) => <Card post={post} as="h2" />)}</div>
@@ -31,4 +32,5 @@ const number = page && page.currentPage > 1 ? `, page ${page.currentPage}` : '';
       </nav>
     )}
   </section>
+  <slot />
 </Base>

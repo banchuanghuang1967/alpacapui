@@ -139,56 +139,56 @@ Styling concepts and colour references; actual accessory products and prices can
 
 ### Oversized sunglasses
 
-*Black / tortoiseshell*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#4b424c"/></svg> *Black / tortoiseshell*  
 Purpose: shade and comfort
 
 Give a simple dress or travel outfit an instant touch of glamour. [Style with a daytime look](#brunch-and-coffee)
 
 ### Elegant hats
 
-*Natural straw / cream*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#e3bf8f"/></svg> *Natural straw / cream*  
 Purpose: shade or head coverage
 
 Try an elegant wide brim, a soft fabric hat or a chic cap. [Style with a daytime look](#brunch-and-coffee)
 
 ### Stylish gloves
 
-*Berry / black*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#9b526e"/></svg> *Berry / black*  
 Purpose: warmth or coverage
 
 Choose a suitable pair for the weather, occasion and your preferred grip. [Style with an evening look](#dinner-or-theatre)
 
 ### Walking cane styling
 
-*Wood / muted metallic*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#af8058"/></svg> *Wood / muted metallic*  
 Purpose: mobility support
 
 If you use a cane, coordinate its finish or colour with your bag or shoes where practical. Appropriate mobility support and function always come first. [Style with a travel look](#travel-and-sightseeing)
 
 ### Silk-style scarves
 
-*Lavender / rose*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#d9b7de"/></svg> *Lavender / rose*  
 Purpose: versatile coverage
 
 One scarf can add colour at the neckline, as a head wrap or on a handbag. [Style with an easy outfit](#quiet-days-and-appointments)
 
 ### Statement brooches
 
-*Gold / pearl*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#eac37b"/></svg> *Gold / pearl*  
 Purpose: a quick finishing touch
 
 Place one special accessory on an easy top, dress or jacket. [Style with afternoon tea](#afternoon-tea)
 
 ### Chic crossbody bags
 
-*Ivory / tan*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#e8d4c2"/></svg> *Ivory / tan*  
 Purpose: hands-free convenience
 
 Carry essentials in a style that complements your outfit. [Style with a travel look](#travel-and-sightseeing)
 
 ### Comfortable dress shoes
 
-*Navy / neutral*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#5a5069"/></svg> *Navy / neutral*  
 Purpose: ease of movement
 
 Choose footwear that feels secure, comfortable and appropriate for the occasion. [Explore the styling guide](#one-dress-four-effortless-looks)
@@ -203,7 +203,7 @@ A simple, neutral dress becomes the canvas for your personal style.
 
 ### Brunch and coffee
 
-*Midnight · Straw · Ivory*
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#454052"/></svg> *Midnight* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#e3bf8f"/></svg> *Straw* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#efe3d2"/></svg> *Ivory*
 
 - [Oversized sunglasses](#oversized-sunglasses)
 - [Straw hat](#elegant-hats) for an outdoor outing
@@ -213,7 +213,7 @@ Fresh and effortlessly chic.
 
 ### Afternoon tea
 
-*Midnight · Rose · Gold*
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#454052"/></svg> *Midnight* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#e8a4bc"/></svg> *Rose* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#eac37b"/></svg> *Gold*
 
 - One elegant [brooch](#statement-brooches) or pearl earrings
 - Rose scarf or light cardigan
@@ -223,7 +223,7 @@ Quiet, refined elegance.
 
 ### Dinner or theatre
 
-*Midnight · Berry · Champagne*
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#454052"/></svg> *Midnight* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#a65775"/></svg> *Berry* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#ecd4ac"/></svg> *Champagne*
 
 - Berry wrap or dressy scarf
 - Optional [elegant gloves](#stylish-gloves) if suitable
@@ -233,7 +233,7 @@ A little glamour, not a lot of effort.
 
 ### Wedding or celebration
 
-*Midnight · Lavender · Gold*
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#454052"/></svg> *Midnight* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#dac5e8"/></svg> *Lavender* · <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#eac37b"/></svg> *Gold*
 
 - Lavender shoulder wrap
 - Statement gold jewellery
@@ -294,32 +294,32 @@ Wear it. Show it. Explain it. Then, when the right pieces are available, share t
 
 ### Midnight pleated dress
 
-*Midnight · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#454052"/></svg> *Midnight · Concept colour*  
 A timeless base for four completely different looks. [See four ways to style it](#one-dress-four-effortless-looks)
 
 ### Rosé midi dress
 
-*Dusty rose · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#e8a4bc"/></svg> *Dusty rose · Concept colour*  
 A graceful wrap-style silhouette for daytime or evening. [See styling ideas](#one-dress-four-effortless-looks)
 
 ### Ivory button-front blouse
 
-*Ivory · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#efe3d2"/></svg> *Ivory · Concept colour*  
 An easy-to-layer classic with a relaxed silhouette. [See styling ideas](#one-dress-four-effortless-looks)
 
 ### Easy wide-leg trousers
 
-*Navy · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#4b597b"/></svg> *Navy · Concept colour*  
 A polished base for casual or smarter separates. [See styling ideas](#one-dress-four-effortless-looks)
 
 ### Berry open-front cardigan
 
-*Berry · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#a65775"/></svg> *Berry · Concept colour*  
 An easy layer that adds colour to a neutral outfit. [See styling ideas](#one-dress-four-effortless-looks)
 
 ### Lavender soft-knit top
 
-*Lavender · Concept colour*  
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect y="2" width="16" height="16" fill="#dac5e8"/></svg> *Lavender · Concept colour*  
 A gentle pastel to mix with navy, ivory or berry. [See styling ideas](#one-dress-four-effortless-looks)
 
 ## Frequently asked questions
