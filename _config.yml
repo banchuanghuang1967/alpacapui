@@ -1,0 +1,14 @@
+# GitHub Pages publishes the prebuilt Astro site from the root of main.
+include:
+  - _astro
+exclude:
+  - src
+  - public
+  - scripts
+  - WRITING.md
+  - astro.config.mjs
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - node_modules
+  - dist
