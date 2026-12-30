@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupBy } from '../../lib/posts';
+
+const groups = [...groupBy(await getPosts(), (post) => (post.data.issue ? [post.data.issue] : []))];
+---
+
+<Base title="Issues" description="Browse every issue of the magazine, newest first.">
+  <header class="head"><h1>Issues</h1><p>Browse every issue of the magazine, newest first.</p></header>
+  <section class="band">
+    <ul class="spots">
+      {groups.map(([slug, { name, posts }]) => (
+        <li><a href={`/issues/${slug}/`}><b>{name}</b><span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

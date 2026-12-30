@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import about from '../assets/about.jpg';
+import { SITE } from '../site';
+---
+
+<Base title="About" description={`About ${SITE.name}. ${SITE.description}`.slice(0, 160)} image={about}>
+  <header class="head"><h1>About {SITE.name}</h1><p>{SITE.tagline}</p></header>
+  <section class="band about">
+    <div class="pic"><Image src={about} alt="" widths={[400, 800, 1200]} sizes="(min-width: 800px) 480px, 100vw" /></div>
+    <div class="prose"><p>{SITE.about}</p></div>
+  </section>
+</Base>

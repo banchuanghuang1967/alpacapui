@@ -1,0 +1,34 @@
+---
+import type { Page } from 'astro';
+import Base from './Base.astro';
+import Card from '../components/Card.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  title: string;
+  description: string;
+  posts: Post[];
+  page?: Page;
+  noindex?: boolean;
+}
+const { title, description, posts, page, noindex } = Astro.props;
+const number = page && page.currentPage > 1 ? `, page ${page.currentPage}` : '';
+---
+
+<Base title={title + number} description={description} noindex={noindex}>
+  <header class="head">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </header>
+  <section class="band">
+    <div class="grid">{posts.map((post) => <Card post={post} as="h2" />)}</div>
+    {posts.length === 0 && <p>No posts here yet.</p>}
+    {page && page.lastPage > 1 && (
+      <nav class="pager" aria-label="Pages">
+        {page.url.prev && <a class="btn" rel="prev" href={page.url.prev}>Newer posts</a>}
+        <span>Page {page.currentPage} of {page.lastPage}</span>
+        {page.url.next && <a class="btn" rel="next" href={page.url.next}>Older posts</a>}
+      </nav>
+    )}
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro';
+import List from '../../layouts/List.astro';
+import { SITE } from '../../site';
+import { getPosts } from '../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPosts(), { pageSize: SITE.postsPerPage })) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<List title="All posts" description={`Every post from ${SITE.name}, newest first.`} posts={page.data} page={page} />

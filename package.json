@@ -1,0 +1,21 @@
+{
+  "name": "alpacapui",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "covers": "node scripts/covers.mjs",
+    "new": "node scripts/new-post.mjs",
+    "predev": "npm run covers",
+    "dev": "astro dev",
+    "prebuild": "npm run covers",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/archivo": "^6.0.1",
+    "astro": "^7.5.4",
+    "sharp": "^0.35.6"
+  }
+}

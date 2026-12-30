@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Search" description="Search every post on this site." noindex>
+  <header class="head">
+    <h1>Search</h1>
+    <label class="find">Find a post<input id="q" type="search" autocomplete="off" /></label>
+    <p id="count" role="status"></p>
+  </header>
+  <section class="band"><ul class="results" id="results"></ul></section>
+</Base>
+
+<script>
+  type Item = { url: string; title: string; description: string; words: string };
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const list = document.querySelector('#results')!;
+  const count = document.querySelector('#count')!;
+  const items: Item[] = await fetch('/search.json').then((response) => response.json());
+
+  function show() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = words.length ? items.filter((item) => words.every((word) => `${item.title} ${item.description} ${item.words}`.toLowerCase().includes(word))) : [];
+    count.textContent = words.length ? `${found.length} found` : '';
+    list.replaceChildren(
+      ...found.map((item) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        const text = document.createElement('p');
+        link.href = item.url;
+        link.textContent = item.title;
+        text.textContent = item.description;
+        row.append(link, text);
+        return row;
+      }),
+    );
+  }
+  input.addEventListener('input', show);
+  show();
+</script>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupBy } from '../../lib/posts';
+
+const groups = [...groupBy(await getPosts(), (post) => post.data.tags)].sort((a, b) => a[1].name.localeCompare(b[1].name));
+---
+
+<Base title="Tags" description="Find posts by tag." noindex>
+  <header class="head"><h1>Tags</h1><p>Find posts by tag.</p></header>
+  <section class="band">
+    <ul class="spots">
+      {groups.map(([slug, { name, posts }]) => (
+        <li><a href={`/tags/${slug}/`}><b>{name}</b><span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

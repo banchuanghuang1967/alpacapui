@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import about from '../assets/about.jpg';
+import { CATEGORIES, SITE } from '../site';
+import { getPosts, groupBy } from '../lib/posts';
+
+const posts = await getPosts();
+const lead = posts.find((post) => post.data.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== lead);
+const picks = rest.slice(0, 3);
+const latest = rest.slice(3, 9);
+const desks = Object.entries(CATEGORIES)
+  .map(([id, { name }]) => ({ id, name, posts: posts.filter((post) => post.data.category === id).slice(0, 4) }))
+  .filter((desk) => desk.posts.length);
+const schema = [{ '@type': 'WebSite', name: SITE.name, description: SITE.description, url: SITE.url, inLanguage: SITE.lang }];
+---
+
+<Base schema={schema}>
+  <div class="cover">
+    {lead && <Card post={lead} kind="lead" as="h2" />}
+    <div class="picks">{picks.map((post) => <Card post={post} kind="pick" as="h2" />)}</div>
+  </div>
+  {latest.length > 0 && (
+    <section class="band">
+      <h2>More stories</h2>
+      <div class="grid">{latest.map((post) => <Card post={post} />)}</div>
+      <p class="more"><a class="btn" href="/archive/">See all posts</a></p>
+    </section>
+  )}
+  <section class="band alt">
+    <h2>By section</h2>
+    <div class="desks">
+      {desks.map((desk) => (
+        <section>
+          <h3><a href={`/category/${desk.id}/`}>{desk.name}</a></h3>
+          <ul>{desk.posts.map((post) => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </section>
+  <section class="band about">
+    <div class="pic"><Image src={about} alt="" widths={[400, 800]} sizes="(min-width: 800px) 480px, 100vw" /></div>
+    <div>
+      <h2>About {SITE.name}</h2>
+      <p>{SITE.about}</p>
+      <p class="more"><a class="btn" href="/about/">Read more</a> <a href="/rss.xml">Follow by RSS</a></p>
+    </div>
+  </section>
+</Base>

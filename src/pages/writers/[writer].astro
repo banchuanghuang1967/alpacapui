@@ -1,0 +1,17 @@
+---
+import List from '../../layouts/List.astro';
+import { WRITERS } from '../../site';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return Object.entries(WRITERS).map(([writer, { name, bio }]) => ({
+    params: { writer },
+    props: { name, bio, posts: posts.filter((post) => post.data.writer === writer) },
+  }));
+}
+
+const { name, bio, posts } = Astro.props;
+---
+
+<List title={name} description={bio} posts={posts} noindex={!posts.length} />

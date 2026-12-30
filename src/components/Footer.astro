@@ -1,0 +1,15 @@
+---
+import { SITE, SOCIAL } from '../site';
+---
+
+<footer class="foot">
+  <p><b>{SITE.name}</b> {SITE.tagline}</p>
+  <nav aria-label="Footer">
+    <a href="/archive/">All posts</a>
+    <a href="/tags/">Tags</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/rss.xml">RSS</a>
+    {SOCIAL.map(({ name, url }) => <a href={url} rel="me noopener">{name}</a>)}
+  </nav>
+</footer>

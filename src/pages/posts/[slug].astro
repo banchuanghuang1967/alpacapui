@@ -1,0 +1,119 @@
+---
+import { render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { CATEGORIES, SITE, WRITERS } from '../../site';
+import { formatDate, getPosts, minutes, slugify, related } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1], more: related(post, posts) },
+  }));
+}
+
+const { post, newer, older, more } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2);
+const category = CATEGORIES[data.category];
+const writer = WRITERS[data.writer];
+const url = new URL(`/posts/${post.id}/`, Astro.site).href;
+const photo = await getImage({ src: data.cover, width: 1200, format: 'jpg' });
+const schema = [
+  {
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    image: [new URL(photo.src, Astro.site).href],
+    datePublished: data.pubDate.toISOString(),
+    dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+    author: { '@type': writer.type, name: writer.name, url: new URL(`/writers/${data.writer}/`, Astro.site).href },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    mainEntityOfPage: url,
+    articleSection: category.name,
+    keywords: data.tags.join(', '),
+    inLanguage: SITE.lang,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: category.name, item: new URL(`/category/${data.category}/`, Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+];
+---
+
+<Base
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  image={data.cover}
+  imageAlt={data.coverAlt}
+  article={{ published: data.pubDate, modified: data.updatedDate, section: category.name, tags: data.tags, writer: writer.name }}
+  schema={schema}
+>
+  <article class="post">
+    <header class="head">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/category/${data.category}/`}>{category.name}</a></nav>
+      <h1>{data.title}</h1>
+      <p>{data.description}</p>
+      <p class="by">
+        <span>By <a href={`/writers/${data.writer}/`}>{writer.name}</a></span>
+        <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+        {data.updatedDate && <span>Updated {formatDate(data.updatedDate)}</span>}
+        <span>{minutes(post)} min read</span>
+        {data.issue && <a href={`/issues/${slugify(data.issue)}/`}>{data.issue}</a>}
+      </p>
+    </header>
+    <figure class="hero">
+      <div class="pic"><Image src={data.cover} alt={data.coverAlt} widths={[400, 800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+      {data.coverCredit && <figcaption>{data.coverCredit}</figcaption>}
+    </figure>
+    <div class="body">
+      {toc.length > 1 && (
+        <nav class="toc" aria-label="On this page">
+          <b>On this page</b>
+          <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    <footer class="after">
+      {data.tags.length > 0 && <p class="tags">{data.tags.map((tag) => <a href={`/tags/${slugify(tag)}/`}>{tag}</a>)}</p>}
+      <p class="share">
+        <b>Share</b>
+        <a href={`https://wa.me/?text=${encodeURIComponent(`${data.title} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(data.title)}`} target="_blank" rel="noopener">Telegram</a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Facebook</a>
+        <button type="button" data-copy={url}>Copy link</button>
+      </p>
+      <div class="writer"><b>{writer.name}</b><p>{writer.bio}</p></div>
+      <nav class="near" aria-label="More posts">
+        {older && <a rel="prev" href={`/posts/${older.id}/`}><span>Older</span><b>{older.data.title}</b></a>}
+        {newer && <a rel="next" href={`/posts/${newer.id}/`}><span>Newer</span><b>{newer.data.title}</b></a>}
+      </nav>
+    </footer>
+  </article>
+  {more.length > 0 && (
+    <section class="band alt">
+      <h2>Read next</h2>
+      <div class="grid">{more.map((item) => <Card post={item} />)}</div>
+    </section>
+  )}
+</Base>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Link copied';
+    } catch {
+      button.textContent = 'Copy the address bar instead';
+    }
+  });
+</script>

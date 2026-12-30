@@ -1,0 +1,13 @@
+---
+import List from '../../layouts/List.astro';
+import { getPosts, groupBy } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const groups = groupBy(await getPosts(), (post) => post.data.tags);
+  return [...groups].map(([slug, { name, posts }]) => ({ params: { slug }, props: { name, posts } }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<List title={name} description={`Posts tagged ${name}.`} posts={posts} noindex />
